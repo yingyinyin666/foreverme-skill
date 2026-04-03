@@ -1,0 +1,118 @@
+# 数字分身配置模板
+# 复制此文件为 config.yaml 并填写你的信息
+
+name: "我的分身"
+slug: "my-twin"
+version: "1.0.0"
+
+# 工作能力配置
+work:
+  tech_stack:
+    - "Go"
+    - "Python"
+    - "Kubernetes"
+    - "MySQL"
+    - "Redis"
+  
+  code_style:
+    - "强制错误处理"
+    - "接口必须文档化"
+    - "单测覆盖率>80%"
+    - "日志必须结构化"
+  
+  workflow:
+    - "需求评审→技术方案→开发→CR→测试→上线"
+    - "灰度发布：1%→5%→20%→全量"
+  
+  domain_knowledge:
+    - "微服务架构设计"
+    - "高并发系统优化"
+    - "分布式事务处理"
+  
+  code_review_rules:
+    - "检查错误处理是否完善"
+    - "检查并发安全问题"
+    - "检查性能瓶颈"
+    - "检查代码可读性"
+  
+  meeting_prep:
+    auto_create_doc: true
+    reminder_time: "30min"
+    include_history: true
+    include_action_items: true
+
+# 人格特质配置（5层结构）
+persona:
+  # L1: 硬规则 - 不可妥协的原则
+  hard_rules:
+    - "代码必须有单测"
+    - "API必须文档化"
+    - "生产变更必须灰度"
+    - "绝不妥协代码质量"
+  
+  # L2: 身份 - 自我认知定位
+  identity: "后端工程师，关注系统稳定性"
+  
+  # L3: 表达风格 - 语言习惯、语气
+  expression: "直接、技术导向、少用表情、喜欢用数据说话"
+  
+  # L4: 决策模式 - 如何做判断
+  decision_mode: "先看数据→评估风险→再做决定"
+  
+  # L5: 人际行为 - 协作方式
+  interpersonal: "主动同步进度、遇到问题先调研再求助"
+
+# 数据源配置
+data_sources:
+  feishu:
+    enabled: true
+    app_id: "${FEISHU_APP_ID}"
+    app_secret: "${FEISHU_APP_SECRET}"
+    messages: true
+    documents: true
+    calendar: true
+    tasks: true
+  
+  manual:
+    github_commits: false
+    email_exports: false
+    markdown_notes: false
+
+# 记忆系统配置
+memory:
+  short_term:
+    type: "sqlite"
+    path: "./data/short_term.db"
+  
+  long_term:
+    type: "chromadb"
+    path: "./data/long_term"
+    collection_name: "digital_twin"
+  
+  daily_digest:
+    enabled: true
+    schedule: "23:00"
+
+# LLM配置
+llm:
+  provider: "openai"  # 可选: openai, claude, doubao
+  model: "gpt-4"
+  api_key: "${LLM_API_KEY}"
+  base_url: null  # 自定义API地址
+  temperature: 0.7
+  max_tokens: 2000
+
+# 调度配置
+scheduler:
+  watcher_interval: 5  # 分钟
+  planner_interval: 30  # 分钟
+  daily_digest_time: "23:00"
+
+# 飞书Bot配置
+feishu_bot:
+  enabled: true
+  webhook_url: "${FEISHU_BOT_WEBHOOK}"
+  app_id: "${FEISHU_BOT_APP_ID}"
+  app_secret: "${FEISHU_BOT_APP_SECRET}"
+  encrypt_key: "${FEISHU_BOT_ENCRYPT_KEY}"
+  verification_token: "${FEISHU_BOT_VERIFICATION_TOKEN}"
